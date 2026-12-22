@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Point Cloud Player</title>
+<meta name="description" content="Open, play and record point clouds shot with PointCloudCam. Runs in your browser; nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='4' cy='4' r='1.5'/%3E%3Ccircle cx='8' cy='4' r='1.2'/%3E%3Ccircle cx='12' cy='4' r='.8'/%3E%3Ccircle cx='4' cy='8' r='1.2'/%3E%3Ccircle cx='8' cy='8' r='.9'/%3E%3Ccircle cx='12' cy='8' r='.6'/%3E%3Ccircle cx='4' cy='12' r='.8'/%3E%3Ccircle cx='8' cy='12' r='.6'/%3E%3Ccircle cx='12' cy='12' r='.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="busy">
+<main id="home">
+  <button id="lang"></button>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div id="drop">
+    <p data-t="drop"></p>
+    <div class="buttons">
+      <label class="button"><span data-t="openZip"></span><input id="zipInput" type="file" accept=".zip,application/zip"></label>
+      <label class="button" id="folderLabel"><span data-t="openFolder"></span><input id="folderInput" type="file" webkitdirectory multiple></label>
+      <label class="button"><span data-t="openVideo"></span><input id="videoInput" type="file" accept="video/*,.mkv"></label>
+    </div>
+    <p class="small" data-t="local"></p>
+  </div>
+  <p id="error" role="alert"></p>
+  <section>
+    <h2 data-t="how"></h2>
+    <ol><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ol>
+    <h2 data-t="any"></h2>
+    <p class="body" data-t="any1"></p>
+    <p class="small"><a href="LICENSES.txt" data-t="licenses"></a></p>
+  </section>
+</main>
+<main id="pick">
+  <h1 data-t="pick"></h1>
+  <div id="list"></div>
+  <button id="back" class="button" data-t="back"></button>
+</main>
+<main id="convert">
+  <h1 data-t="convert"></h1>
+  <p class="lead" id="videoInfo"></p>
+  <form id="options">
+    <label><span data-t="from"></span><input id="from" type="number" min="0" step="1" value="0"></label>
+    <label><span data-t="length"></span><select id="length">
+      <option value="5" data-t="l5"></option><option value="10" data-t="l10" selected></option>
+      <option value="30" data-t="l30"></option><option value="60" data-t="l60"></option></select></label>
+    <label><span data-t="lens"></span><select id="lens">
+      <option value="105" data-t="z0"></option><option value="67" data-t="z1" selected></option>
+      <option value="37" data-t="z2"></option></select></label>
+    <label><span data-t="quality"></span><select id="quality">
+      <option value="280" data-t="q0"></option><option value="392" data-t="q1" selected></option></select></label>
+    <div class="buttons"><button class="button" data-t="start"></button><button type="button" id="cancel" class="button" data-t="back"></button></div>
+  </form>
+  <p class="small" data-t="convertNote"></p>
+</main>
+<div id="player">
+<canvas id="c"></canvas>
+<div id="rec"><span id="recTime">0:00</span></div>
+<div id="top"><button id="other" class="glass" data-t="other"></button><button id="keep" class="glass" data-t="keep" hidden></button></div>
+<button id="reset3d" class="glass" data-t="reset"></button>
+<div id="tips" class="glass">
+  <button id="tipsClose">×</button>
+  <h3 data-t="tipsTitle"></h3>
+  <div id="tipsList"></div>
+</div>
+<button id="help">?</button>
+<div id="bar" class="glass">
+  <button id="play" title=""><svg viewBox="0 0 24 24"><path id="playIcon" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+  <input id="seek" type="range" min="0" max="0" step="1" value="0">
+  <span id="time">0:00 / 0:00</span>
+  <button id="recBtn"><svg viewBox="0 0 24 24"><circle id="recIcon" cx="12" cy="12" r="7"/></svg></button>
+  <button id="gear"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+</div>
+<div id="panel">
+  <h3 data-t="settings"></h3>
+  <label><span data-t="mode"></span>
+    <select id="mode" style="grid-column: span 2">
+      <option value="0" data-t="m0"></option><option value="1" data-t="m1"></option>
+      <option value="2" data-t="m2"></option><option value="3" data-t="m3"></option>
+    </select></label>
+  <label><span data-t="near"></span><input id="near" type="range" min="0" max="9.9" step="0.05"><output></output></label>
+  <label><span data-t="far"></span><input id="far" type="range" min="0.1" max="10" step="0.05"><output></output></label>
+  <label><span data-t="units"></span>
+    <select id="units" style="grid-column: span 2"><option value="m">m</option><option value="ft">ft</option></select></label>
+  <label><span data-t="size"></span><input id="size" type="range" min="1" max="20" step="0.5"><output></output></label>
+  <label><span data-t="conf"></span>
+    <select id="conf" style="grid-column: span 2">
+      <option value="0" data-t="c0"></option><option value="1" data-t="c1"></option><option value="2" data-t="c2"></option>
+    </select></label>
+  <label><span data-t="input"></span>
+    <select id="input" style="grid-column: span 2">
+      <option value="trackpad" data-t="i0"></option><option value="mouse" data-t="i1"></option>
+    </select></label>
+  <label><span data-t="loop"></span><input id="loop" type="checkbox"><span></span></label>
+  <label><span data-t="turn"></span>
+    <select id="turn" style="grid-column: span 2">
+      <option value="0">0°</option><option value="3" data-t="t3"></option>
+      <option value="2">180°</option><option value="1" data-t="t1"></option>
+    </select></label>
+  <label id="actionRow" style="display:none"><span data-t="action"></span>
+    <select id="action" style="grid-column: span 2">
+      <option value="0" data-t="a0"></option><option value="1" data-t="a1"></option>
+      <option value="2" data-t="a2"></option><option value="3" data-t="a3"></option>
+    </select></label>
+  <div class="hint" data-t="hint"></div>
+</div>
+</div>
+<div id="status" role="status"></div>
+<div id="progress"><div></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
