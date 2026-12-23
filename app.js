@@ -2,6 +2,7 @@
 // and records what you see. Plain WebGL2. The look, colors and 3D controls follow the phone app; tools/player.html is
 // the older version that needs a local Python server.
 import { dropped, picked, captures, makeZip } from "./files.js";
+import { counting, countVisit, countUse } from "./stats.js";
 
 // ---------- text ----------
 let lang = null;
@@ -37,7 +38,7 @@ const T = zh ? {
   drop: "把拍摄文件夹、.zip 或普通视频拖到这里", openZip: "选择 .zip", openFolder: "选择文件夹",
   how: "怎么从手机拿到文件", how1: "打开“文件”App › 我的 iPhone › PointCloudCam › Captures。",
   how2: "长按一个 VID_ 或 IMG_ 文件夹，选“压缩”，得到一个 .zip。", how3: "用隔空投送或网盘发到电脑，再拖进这个页面。",
-  local: "文件只在你的浏览器里读取，不会上传。", other: "打开其他", pick: "选择一个拍摄", back: "返回",
+  local: "文件只在你的浏览器里读取，不会上传。", stats: "本站用 GoatCounter 匿名统计访问和功能使用次数，不使用 cookie，也不记录文件名和内容。", other: "打开其他", pick: "选择一个拍摄", back: "返回",
   reading: "正在读取…", unzip: "正在解压…", photo: "照片", video: "视频",
   noCapture: "没有找到拍摄。请选 VID_ 或 IMG_ 文件夹（里面有 meta.json 和 frames.bin），或者它的 .zip。",
   badFile: "这个文件打不开，可能不完整。请重新导出或重新下载后再试。",
@@ -71,7 +72,7 @@ const T = zh ? {
   drop: "Drop a capture folder, .zip or any video here", openZip: "Choose .zip", openFolder: "Choose folder",
   how: "Getting files off the phone", how1: "Open the Files app › On My iPhone › PointCloudCam › Captures.",
   how2: "Touch and hold a VID_ or IMG_ folder and choose Compress to get a .zip.", how3: "Send it to the computer with AirDrop or a cloud drive, then drop it on this page.",
-  local: "Files are read in your browser only. Nothing is uploaded.", other: "Open another", pick: "Choose a capture", back: "Back",
+  local: "Files are read in your browser only and never uploaded.", stats: "This site counts visits and feature use anonymously with GoatCounter. No cookies, and no file names or contents.", other: "Open another", pick: "Choose a capture", back: "Back",
   reading: "Reading…", unzip: "Unpacking…", photo: "Photo", video: "Video",
   noCapture: "No capture found. Choose a VID_ or IMG_ folder (it holds meta.json and frames.bin), or a .zip of one.",
   badFile: "This file can't be opened; it may be incomplete. Export or download it again and retry.",
@@ -383,6 +384,7 @@ function startRecording() {
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   };
   recorder.start(1000);
+  countUse("record-view");
   recStart = performance.now();
   document.body.classList.add("recording");
   $("recIcon").outerHTML = '<rect id="recIcon" x="6" y="6" width="12" height="12" rx="2"/>';
@@ -620,14 +622,14 @@ async function open(files) {
   try {
     const found = await captures(files);
     if (!found.length) return fail(T.noCapture);
-    if (found.length === 1) return await play(found[0]);
+    if (found.length === 1) { await play(found[0]); return countUse("open-capture"); }
     $("list").replaceChildren(...found.map(c => {
       const b = document.createElement("button"), what = document.createElement("span");
       const seconds = c.meta.frameCount / (c.meta.fps || 30);
       b.textContent = c.name;
       what.textContent = c.meta.kind === "photo" || c.meta.frameCount === 1 ? T.photo : `${T.video} ${fmt(seconds)}`;
       b.append(what);
-      b.onclick = () => play(c).catch(e => { console.error(e); fail(T.badFile); });
+      b.onclick = () => play(c).then(() => countUse("open-capture")).catch(e => { console.error(e); fail(T.badFile); });
       return b;
     }));
     show("pick");
@@ -686,6 +688,7 @@ $("options").addEventListener("submit", async e => {
     const name = `VID_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
     await play({ name, meta: r.meta, frames: async () => frames, audio: async () => r.audio });
     keepable(name, r.meta, frames, r.audio);
+    countUse("convert-video");
   } catch (e) { console.error(e); failConvert(e); }
   finally { lock?.release(); }
 });
@@ -705,6 +708,7 @@ function keepable(name, meta, frames, audio) {
       a.href = URL.createObjectURL(zip); a.download = name + ".zip"; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       removeEventListener("beforeunload", warn);
+      countUse("save-point-cloud");
     } catch (e) { console.error(e); alert(T.tooLarge); }
     b.textContent = T.keep; b.disabled = false;
   };
@@ -719,3 +723,5 @@ addEventListener("drop", async e => {
   open(await dropped(e.dataTransfer));
 });
 show("home");
+$("stats").hidden = !counting;
+countVisit();

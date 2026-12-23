@@ -1,6 +1,6 @@
 # Point Cloud Player (website)
 
-A page that opens PointCloudCam captures, plays them while you turn the view, records what is on screen as a video, and turns ordinary videos into point clouds. Everything runs in the visitor's browser; there is no server program and nothing is uploaded.
+A page that opens PointCloudCam captures, plays them while you turn the view, records what is on screen as a video, and turns ordinary videos into point clouds. Everything runs in the visitor's browser; there is no server program and files are never uploaded.
 
 ## Try it locally
 
@@ -19,6 +19,7 @@ Upload this folder as it is to any static host with HTTPS. HTTPS is required for
 | `index.html`, `style.css`, `app.js` | the page, its text (Chinese and English), the player and recorder |
 | `files.js` | finds captures in dropped folders and zips, writes zips |
 | `capture-worker.js`, `lzfse.js`, `stabilize.js` | read frames, unpack them, Action Mode |
+| `stats.js` | anonymous visit and usage counts (GoatCounter); off while `CODE` is empty |
 | `convert-worker.js` | ordinary video → point cloud (needs WebGPU) |
 | `model/` | depth model, made by `tools/export_web_model.py` |
 | `vendor/` | ONNX Runtime Web and Mediabunny |
