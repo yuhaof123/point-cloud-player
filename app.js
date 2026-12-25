@@ -16,6 +16,7 @@ const T = zh ? {
   turn: "画面方向", t1: "向左转 90°", t3: "向右转 90°", turnAuto: "（按拍摄时的重力自动）",
   action: "运动模式", a0: "关", a1: "弱", a2: "中", a3: "强", stabLoading: "正在计算相机路径…",
   hint: "空格 播放/暂停 · ←/→ 逐帧 · V 开始/停止录制 · R 复位 · T 旋转 90° · H 设置 · F 全屏 · 1–4 颜色。录制的只是画面（不含按钮、面板和两边的黑边），画面比例跟拍摄时一样；全屏后录得更清晰。",
+  hintTouch: "录制的只是画面，不含按钮、面板和黑边，画面比例跟拍摄时一样。",
   loading: "加载中…", play: "播放 (空格)", pause: "暂停 (空格)", record: "录制画面 (V)", stop: "停止录制并保存 (V)", gear: "设置 (H)",
   noRec: "这个浏览器不支持录制画布，请用 Chrome 或 Safari。", saved: "已保存：",
   tipsTitle: "3D 视图操作", help: "操作说明", close: "关闭",
@@ -35,7 +36,7 @@ const T = zh ? {
   noFrames: "开始时间超过了视频长度，请改小一点。", noModel: "模型下载失败，请检查网络后再试。",
   failed: "转换中断了，可能是显存不够。请把精细度改成“快”，或关掉其他占用显卡的页面再试。",
   tooLarge: "点云太大，无法打包成 .zip。请转换短一点的片段。",
-  drop: "把拍摄文件夹、.zip 或普通视频拖到这里", openZip: "选择 .zip", openFolder: "选择文件夹",
+  drop: "把拍摄文件夹、.zip 或普通视频拖到这里", dropTouch: "打开 .zip 或普通视频", openZip: "选择 .zip", openFolder: "选择文件夹",
   how: "怎么导出拍摄", how1: "在 PointCloudCam 的图库里打开一个拍摄。",
   how2: "点分享按钮，选“导出点云文件 (.zip)”，存到“文件”。", how3: "在这个页面选择这个 .zip。",
   local: "所有文件均在本地处理，无需上传。", other: "打开其他", pick: "选择一个拍摄", back: "返回",
@@ -50,6 +51,7 @@ const T = zh ? {
   turn: "Orientation", t1: "90° left", t3: "90° right", turnAuto: " (auto, from gravity)",
   action: "Action Mode", a0: "Off", a1: "Low", a2: "Medium", a3: "High", stabLoading: "Computing camera path…",
   hint: "Space play/pause · ←/→ step · V start/stop recording · R reset · T turn 90° · H settings · F full screen · 1–4 color. Recording captures the picture only (no buttons, panels or black bars) in the capture's own shape; go full screen for a sharper video.",
+  hintTouch: "Recording captures the picture only (no buttons, panels or black bars) in the capture's own shape.",
   loading: "Loading…", play: "Play (Space)", pause: "Pause (Space)", record: "Record the view (V)", stop: "Stop and save (V)", gear: "Settings (H)",
   noRec: "This browser can't record a canvas; use Chrome or Safari.", saved: "Saved: ",
   tipsTitle: "3D View Controls", help: "Controls", close: "Close",
@@ -69,7 +71,7 @@ const T = zh ? {
   noFrames: "The start time is past the end of the video. Choose an earlier one.", noModel: "The model didn't download. Check your connection and try again.",
   failed: "The conversion stopped, probably because the graphics card ran out of memory. Set Detail to Fast, or close other heavy pages, and try again.",
   tooLarge: "This point cloud is too large for a .zip. Convert a shorter part.",
-  drop: "Drop a capture folder, .zip or any video here", openZip: "Choose .zip", openFolder: "Choose folder",
+  drop: "Drop a capture folder, .zip or any video here", dropTouch: "Open a .zip or any video", openZip: "Choose .zip", openFolder: "Choose folder",
   how: "Exporting a capture", how1: "Open a capture in the PointCloudCam library.",
   how2: "Tap the share button, choose Export Point Cloud File (.zip) and save it to Files.", how3: "Choose the .zip on this page.",
   local: "Your files never leave your device.", other: "Open another", pick: "Choose a capture", back: "Back",
@@ -78,11 +80,12 @@ const T = zh ? {
   badFile: "This file can't be opened; it may be incomplete. Export or download it again and retry.",
   noGL: "This browser doesn't support WebGL2. Use a recent Chrome, Edge or Safari."
 };
+const touch = matchMedia("(pointer: coarse)").matches;
+if (touch) { T.drop = T.dropTouch; T.hint = T.hintTouch; }   // no dragging files in and no keyboard
 document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[e.dataset.t]);
 const $ = id => document.getElementById(id);
 const statusEl = $("status");
 document.title = T.title;
-const touch = matchMedia("(pointer: coarse)").matches;
 $("lang").textContent = zh ? "English" : "中文";
 $("lang").onclick = () => { try { localStorage.setItem("pcc-lang", zh ? "en" : "zh"); } catch (e) {} location.reload(); };
 
@@ -112,6 +115,7 @@ function bind(id, key, fmt) {
 bind("mode", "mode"); bind("near", "near", formatDistance); bind("far", "far", formatDistance); bind("units", "units");
 bind("size", "size"); bind("conf", "conf"); bind("input", "input"); bind("loop", "loop");
 $("input").addEventListener("input", () => renderTips());
+if (touch) $("input").parentElement.style.display = "none";
 
 function renderTips() {
   $("tipsList").innerHTML = T[touch ? "touch" : S.input === "mouse" ? "mouse" : "trackpad"]
@@ -156,7 +160,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 // ---------- WebGL ----------
 const canvas = $("c");
 const gl = canvas.getContext("webgl2", { antialias: true });
-if (!gl) { $("error").textContent = T.noGL; throw new Error("WebGL2 unavailable"); }
+if (!gl) { $("error").textContent = T.noGL; document.body.dataset.screen = "home"; throw new Error("WebGL2 unavailable"); }
 function shader(type, src) {
   const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
   if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
@@ -539,11 +543,11 @@ function draw() {
     const k = 0.08;
     view.target = view.target.map((v, i) => lerp(v, home.target[i], k));
     view.yaw = lerp(view.yaw, 0, k); view.pitch = lerp(view.pitch, 0, k);
-    view.dist = lerp(view.dist, home.dist, k); view.fovy = lerp(view.fovy, home.fovy, k);
+    view.dist = lerp(view.dist, home.dist, k);
     if (Math.abs(view.yaw) < 0.002 && Math.abs(view.pitch) < 0.002 && Math.abs(view.dist - home.dist) < 0.01 * home.dist
         && Math.hypot(...sub(view.target, home.target)) < 0.01 * home.dist) { manual = false; returning = false; }
   }
-  view.fovy = manual ? view.fovy : home.fovy;
+  view.fovy = home.fovy;   // always fits the window, also when it changes shape after a drag
   const eye = sub(view.target, scale(forwardOf(view.yaw, view.pitch), view.dist));
   const V = lookAt(eye, view.target, axesOf(view.yaw, view.pitch).up);
   const P = perspective(view.fovy, aspect, 0.01, 100);

@@ -22,7 +22,7 @@ main .small { font-size: 13px; color: #98989d; }
 body.over #drop { border-color: #fff; background: #1c1c1e; }
 #drop p { margin: 0 0 16px; }
 .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
-.button { padding: 9px 18px; border: 0; border-radius: 999px; background: #2c2c2e; color: #eee; font-size: 15px; cursor: pointer; }
+.button { position: relative; overflow: hidden; padding: 9px 18px; border: 0; border-radius: 999px; background: #2c2c2e; color: #eee; font-size: 15px; cursor: pointer; }
 .button:hover { background: #3a3a3c; }
 .buttons .button:first-child { background: #fff; color: #000; }
 .button input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -70,7 +70,7 @@ body.idle #bar, body.idle #tips, body.idle #help, body.idle #reset3d, body.idle 
 #bar button { border: 0; background: none; padding: 4px; line-height: 0; }
 #bar svg { width: 22px; height: 22px; fill: #eee; }
 #bar #recBtn svg { fill: #ff453a; }
-#bar input[type=range] { flex: 1; accent-color: #fff; }
+#bar input[type=range] { flex: 1; min-width: 0; accent-color: #fff; }
 #time { font-variant-numeric: tabular-nums; color: #aeaeb2; white-space: nowrap; }
 #top { position: fixed; top: 16px; left: 16px; display: flex; gap: 8px; transition: opacity .3s; }
 #top button { border: 0; padding: 5px 11px; border-radius: 999px; }
