@@ -2,7 +2,7 @@
 // and records what you see. Plain WebGL2. The look, colors and 3D controls follow the phone app; tools/player.html is
 // the older version that needs a local Python server.
 import { dropped, picked, captures, makeZip } from "./files.js";
-import { counting, countVisit, countUse } from "./stats.js";
+import { countVisit, countUse } from "./stats.js";
 
 // ---------- text ----------
 let lang = null;
@@ -22,7 +22,7 @@ const T = zh ? {
   trackpad: [["双指滑动", "旋转"], ["双指捏合", "缩放"], ["⌥ + 双指滑动", "平移"], ["双击", "复位视角"]],
   mouse: [["按住拖动", "旋转"], ["上下滑动 / 滚轮", "缩放"], ["⇧ + 拖动", "平移"], ["双击", "复位视角"]],
   touch: [["单指拖动", "旋转"], ["双指捏合", "缩放"], ["双指拖动", "平移"]],
-  title: "点云播放器", lead: "打开 PointCloudCam 拍的点云，边播放边转动视角，再把看到的画面录成视频。",
+  title: "点云播放器", lead: "打开 PointCloudCam 拍摄的素材，随心拖动视角，将所见画面录成视频。",
   licenses: "使用的开源软件", privacy: "隐私政策", support: "技术支持", openVideo: "选择其他视频", any: "没有 PointCloudCam 也能用",
   any1: "选一段普通视频，这个页面会估计每个像素的远近，把它变成点云。计算在浏览器里进行，需要较新的 Chrome、Edge 或 Safari，第一次要下载约 90 MB。",
   convert: "把视频变成点云", from: "从第几秒开始", length: "长度", l5: "5 秒", l10: "10 秒", l30: "30 秒", l60: "60 秒",
@@ -38,7 +38,7 @@ const T = zh ? {
   drop: "把拍摄文件夹、.zip 或普通视频拖到这里", openZip: "选择 .zip", openFolder: "选择文件夹",
   how: "怎么导出拍摄", how1: "在 PointCloudCam 的图库里打开一个拍摄。",
   how2: "点分享按钮，选“导出点云文件 (.zip)”，存到“文件”。", how3: "在这个页面选择这个 .zip。",
-  local: "文件只在你的浏览器里读取，不会上传。", stats: "本站用 GoatCounter 匿名统计访问和功能使用次数，不使用 cookie，也不记录文件名和内容。", other: "打开其他", pick: "选择一个拍摄", back: "返回",
+  local: "所有文件均在本地处理，无需上传。", other: "打开其他", pick: "选择一个拍摄", back: "返回",
   reading: "正在读取…", unzip: "正在解压…", photo: "照片", video: "视频",
   noCapture: "没有找到拍摄。请选 VID_ 或 IMG_ 文件夹（里面有 meta.json 和 frames.bin），或者它的 .zip。",
   badFile: "这个文件打不开，可能不完整。请重新导出或重新下载后再试。",
@@ -56,7 +56,7 @@ const T = zh ? {
   trackpad: [["Two-finger swipe", "Rotate"], ["Pinch", "Zoom"], ["⌥ + two-finger swipe", "Pan"], ["Double-click", "Reset view"]],
   mouse: [["Click and drag", "Rotate"], ["Scroll up / down", "Zoom"], ["⇧ + drag", "Pan"], ["Double-click", "Reset view"]],
   touch: [["Drag", "Rotate"], ["Pinch", "Zoom"], ["Two-finger drag", "Pan"]],
-  title: "Point Cloud Player", lead: "Open point clouds shot with PointCloudCam, turn the view while they play, and record what you see as a video.",
+  title: "Point Cloud Player", lead: "Open what you shot with PointCloudCam, drag to look around, and record what you see.",
   licenses: "Open-source software used", privacy: "Privacy Policy", support: "Support", openVideo: "Any video", any: "No PointCloudCam? Use any video",
   any1: "Pick an ordinary video and this page estimates how far away every pixel is and turns it into a point cloud. It runs in your browser, needs a recent Chrome, Edge or Safari, and downloads about 90 MB the first time.",
   convert: "Turn a video into a point cloud", from: "Start at (seconds)", length: "Length", l5: "5 seconds", l10: "10 seconds", l30: "30 seconds", l60: "60 seconds",
@@ -72,7 +72,7 @@ const T = zh ? {
   drop: "Drop a capture folder, .zip or any video here", openZip: "Choose .zip", openFolder: "Choose folder",
   how: "Exporting a capture", how1: "Open a capture in the PointCloudCam library.",
   how2: "Tap the share button, choose Export Point Cloud File (.zip) and save it to Files.", how3: "Choose the .zip on this page.",
-  local: "Files are read in your browser only and never uploaded.", stats: "This site counts visits and feature use anonymously with GoatCounter. No cookies, and no file names or contents.", other: "Open another", pick: "Choose a capture", back: "Back",
+  local: "Your files never leave your device.", other: "Open another", pick: "Choose a capture", back: "Back",
   reading: "Reading…", unzip: "Unpacking…", photo: "Photo", video: "Video",
   noCapture: "No capture found. Choose a VID_ or IMG_ folder (it holds meta.json and frames.bin), or a .zip of one.",
   badFile: "This file can't be opened; it may be incomplete. Export or download it again and retry.",
@@ -723,5 +723,4 @@ addEventListener("drop", async e => {
   open(await dropped(e.dataTransfer));
 });
 show("home");
-$("stats").hidden = !counting;
 countVisit();
