@@ -17,6 +17,7 @@ Upload this folder as it is to any static host with HTTPS. HTTPS is required for
 | File | What it does |
 | --- | --- |
 | `index.html`, `style.css`, `app.js` | the page, its text (Chinese and English), the player and recorder |
+| `privacy.html`, `support.html` | privacy policy and support page (Chinese and English); the app links to both |
 | `files.js` | finds captures in dropped folders and zips, writes zips |
 | `capture-worker.js`, `lzfse.js`, `stabilize.js` | read frames, unpack them, Action Mode |
 | `stats.js` | anonymous visit and usage counts (GoatCounter); off while `CODE` is empty |

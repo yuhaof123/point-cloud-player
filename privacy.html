@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy – PointCloudCam</title>
+<meta name="description" content="How the PointCloudCam app and the Point Cloud Player website handle your data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='4' cy='4' r='1.5'/%3E%3Ccircle cx='8' cy='4' r='1.2'/%3E%3Ccircle cx='12' cy='4' r='.8'/%3E%3Ccircle cx='4' cy='8' r='1.2'/%3E%3Ccircle cx='8' cy='8' r='.9'/%3E%3Ccircle cx='12' cy='8' r='.6'/%3E%3Ccircle cx='4' cy='12' r='.8'/%3E%3Ccircle cx='8' cy='12' r='.6'/%3E%3Ccircle cx='12' cy='12' r='.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+// Both languages are in the page; without JavaScript both show. ?lang=zh / ?lang=en picks one.
+let lang = new URLSearchParams(location.search).get("lang");
+try { lang = lang || localStorage.getItem("pcc-lang"); } catch (e) {}
+const zh = lang ? lang === "zh" : (navigator.language || "").startsWith("zh");
+document.documentElement.lang = zh ? "zh-Hans" : "en";
+document.documentElement.dataset.show = zh ? "zh" : "en";
+if (zh) document.title = "隐私政策 – PointCloudCam";
+function switchLanguage() {
+  try { localStorage.setItem("pcc-lang", zh ? "en" : "zh"); } catch (e) {}
+  location.replace(location.pathname + "?lang=" + (zh ? "en" : "zh"));
+}
+</script>
+</head>
+<body>
+<main class="doc">
+<button id="lang" onclick="switchLanguage()"></button>
+<article lang="en">
+<h1>Privacy Policy</h1>
+<p class="lead">PointCloudCam app and Point Cloud Player website<br>Effective December 25, 2026</p>
+<p>What you capture stays on your iPhone. The app has no account, no ads and no analytics, and it sends nothing to the developer.</p>
+
+<h2>The app</h2>
+<p>PointCloudCam uses the following only for the features you use, and processes all of it on your device:</p>
+<ul>
+<li><b>Camera and depth sensors:</b> color images, depth, and optionally camera movement and a mesh of the room, to show and save point clouds.</li>
+<li><b>Microphone:</b> sound for the videos you record.</li>
+<li><b>Photos:</b> the app can add images and videos you choose to save. It cannot see your library. When you turn a video into a point cloud, the app receives only the video you pick.</li>
+<li><b>Settings:</b> your choices in the app, such as language and units.</li>
+</ul>
+<p>The app does not record your location. The AI model that estimates depth from ordinary videos runs on your iPhone.</p>
+
+<h2>Face data</h2>
+<p>The front TrueDepth camera measures depth. If a face is in view, the color images and depth in your capture include its shape. The app uses this only to show, save and export the point cloud. It does not recognize or identify anyone, does not create face templates, and does not use face data for advertising or tracking. Face data is never sent to the developer or to third parties, and it stays on your iPhone until you delete the capture.</p>
+
+<h2>Storage, sharing and deletion</h2>
+<ul>
+<li>Captures are kept on your iPhone until you delete them in the library. Deleting the app also deletes them. Items you saved to Photos or shared are separate copies.</li>
+<li>If you back up your iPhone with iCloud or a computer, the backup may include your captures under Apple’s terms.</li>
+<li>Captures leave your iPhone only when you export or share them. The app or service you choose then handles them under its own policy.</li>
+<li>You can withdraw camera, microphone or Photos access at any time in Settings.</li>
+</ul>
+<p>If you have chosen to share analytics with app developers in iOS Settings, Apple may send the developer crash reports and usage statistics that do not identify you.</p>
+
+<h2>The website</h2>
+<p>Point Cloud Player opens, plays and converts your files inside your browser. They are never uploaded. Your language and player settings are stored in your browser. The site uses no cookies.</p>
+<p>The site relies on two services:</p>
+<ul>
+<li><b>GoatCounter</b> counts visits and feature use: the page or feature, the page you came from, browser, system, language, screen width and country. To recognize repeat visits, it keeps your IP address and browser details in memory for up to 8 hours and does not store them. File names and contents are never sent. See its <a href="https://www.goatcounter.com/help/privacy">privacy policy</a>.</li>
+<li><b>GitHub Pages</b> hosts the site and logs visitors’ IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>If you email us, we use your address and message only to reply. You can ask us to delete the conversation at any time.</p>
+<p>If this policy changes, the new version will appear on this page with a new date.</p>
+<p>Yuhao Feng<br><a href="mailto:pointcloudcam@gmail.com">pointcloudcam@gmail.com</a></p>
+</article>
+
+<article lang="zh-Hans">
+<h1>隐私政策</h1>
+<p class="lead">适用于 PointCloudCam App 和“点云播放器”网站<br>2026 年 12 月 25 日起生效</p>
+<p>你拍摄的内容只保存在你的 iPhone 上。App 无需账号，没有广告和统计，也不会向开发者发送任何数据。</p>
+
+<h2>App</h2>
+<p>PointCloudCam 只在你使用相应功能时用到以下内容，并且全部在设备上处理：</p>
+<ul>
+<li><b>相机和深度传感器：</b>彩色图像、深度，以及你选择记录的相机运动和房间网格，用于显示和保存点云。</li>
+<li><b>麦克风：</b>为你录制的视频收录声音。</li>
+<li><b>相册：</b>App 只能添加你选择保存的图像和视频，无法查看你的相册。用普通视频生成点云时，App 只会得到你选中的那段视频。</li>
+<li><b>设置：</b>你在 App 中的选择，例如语言和单位。</li>
+</ul>
+<p>App 不记录你的位置。从普通视频估计深度的 AI 模型在你的 iPhone 上运行。</p>
+
+<h2>面部数据</h2>
+<p>前置原深感摄像头会测量深度。如果画面中有人脸，拍摄的彩色图像和深度会包含面部的形状。App 只用它显示、保存和导出点云，不识别任何人的身份，不生成面部特征模板，也不用于广告或跟踪。面部数据不会发送给开发者或第三方，会一直保存在你的 iPhone 上，直到你删除该拍摄。</p>
+
+<h2>保存、分享与删除</h2>
+<ul>
+<li>拍摄保存在你的 iPhone 上，直到你在图库中删除。删除 App 也会删除所有拍摄。已存入相册或分享出去的内容是独立的副本，不受影响。</li>
+<li>如果你用 iCloud 或电脑备份 iPhone，备份中可能包含你的拍摄，适用 Apple 的条款。</li>
+<li>只有在你导出或分享时，拍摄才会离开你的 iPhone，之后由你选择的 App 或服务按其自身的政策处理。</li>
+<li>你可以随时在“设置”中关闭相机、麦克风或相册权限。</li>
+</ul>
+<p>如果你在 iOS“设置”中允许与 App 开发者共享分析数据，Apple 可能会向开发者提供不含身份信息的崩溃报告和使用统计。</p>
+
+<h2>网站</h2>
+<p>“点云播放器”在你的浏览器中打开、播放和转换文件，不会上传。语言和播放设置保存在你的浏览器中。网站不使用 cookie。</p>
+<p>网站使用两项外部服务：</p>
+<ul>
+<li><b>GoatCounter</b> 统计访问和功能使用次数，包括页面或功能、来源网页、浏览器、系统、语言、屏幕宽度和国家或地区。为识别重复访问，它会在内存中保留你的 IP 地址和浏览器信息，最长 8 小时，不会存储。文件名和文件内容不会发送。详见其<a href="https://www.goatcounter.com/help/privacy">隐私政策</a>。</li>
+<li><b>GitHub Pages</b> 托管本网站，并出于安全目的记录访问者的 IP 地址。详见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</li>
+</ul>
+
+<h2>联系方式</h2>
+<p>如果你发来邮件，我们只会用你的邮箱地址和邮件内容来回复你。你可以随时要求删除往来邮件。</p>
+<p>政策如有变更，新版本会发布在本页面并更新日期。</p>
+<p>Yuhao Feng<br><a href="mailto:pointcloudcam@gmail.com">pointcloudcam@gmail.com</a></p>
+</article>
+</main>
+<script>document.getElementById("lang").textContent = zh ? "English" : "中文";</script>
+</body>
+</html>
